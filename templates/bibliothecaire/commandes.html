@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Commandes des lecteurs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Commandes des lecteurs</h1>
+        <nav>
+            <a href="{{ url_for('main.biblio_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('main.publier_livre') }}">Publier un livre</a>
+            <a href="{{ url_for('main.logout') }}">Déconnexion</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Liste des commandes reçues</h2>
+        <table border="1">
+            <tr>
+                <th>Livre</th>
+                <th>Lecteur</th>
+                <th>Statut</th>
+                <th>Action</th>
+            </tr>
+            {% for cmd in commandes %}
+            <tr>
+                <td>{{ cmd.livre.titre }}</td>
+                <td>{{ cmd.lecteur.nom }}</td>
+                <td>{{ cmd.statut }}</td>
+                <td>
+                    <form method="POST" action="{{ url_for('main.confirmer_commande', id=cmd.id) }}" style="display:inline;">
+                        <button type="submit">Confirmer</button>
+                    </form>
+                    <form method="POST" action="{{ url_for('main.refuser_commande', id=cmd.id) }}" style="display:inline;">
+                        <button type="submit">Refuser</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Bibliothèque en ligne</p>
+    </footer>
+</body>
+</html>

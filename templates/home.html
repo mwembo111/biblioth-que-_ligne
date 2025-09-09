@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Accueil - Bibliothèque en ligne</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        /* Style spécifique à la page d’accueil */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 8px;
+            background: #f1c40f;
+            color: #2c3e50;
+            font-weight: bold;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #d4ac0d;
+            color: white;
+        }
+
+        .features {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 20px;
+            text-align: center;
+        }
+
+        .feature-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 30%;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        @media(max-width: 768px) {
+            .features {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .feature-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 Bibliothèque en ligne</h1>
+        <nav>
+            <a href="{{ url_for('main.login') }}">Connexion</a>
+            <a href="{{ url_for('main.register') }}">Créer un compte</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Bienvenue dans votre bibliothèque numérique</h1>
+        <p>Découvrez, empruntez et gérez vos livres en toute simplicité.</p>
+        <a href="{{ url_for('main.login') }}" class="btn">Se connecter</a>
+        <a href="{{ url_for('main.register') }}" class="btn">Créer un compte</a>
+    </section>
+
+    <main>
+        <h2 style="text-align:center; margin:40px 0;">Pourquoi choisir notre bibliothèque en ligne ?</h2>
+        <div class="features">
+            <div class="feature-box">
+                <h3>📖 Large choix</h3>
+                <p>Accédez à un catalogue varié de livres publiés par nos bibliothécaires.</p>
+            </div>
+            <div class="feature-box">
+                <h3>⚡ Simplicité</h3>
+                <p>Commandez vos livres en quelques clics et suivez vos emprunts facilement.</p>
+            </div>
+            <div class="feature-box">
+                <h3>👨‍👩‍👧‍👦 Pour tous</h3>
+                <p>Un accès adapté aux lecteurs, bibliothécaires et administrateurs.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Bibliothèque en ligne</p>
+    </footer>
+</body>
+</html>

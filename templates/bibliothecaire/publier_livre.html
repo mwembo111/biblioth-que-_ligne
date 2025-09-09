@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Publier un livre</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Publier un livre</h1>
+        <nav>
+            <a href="{{ url_for('main.biblio_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('main.voir_commandes') }}">Commandes</a>
+            <a href="{{ url_for('main.logout') }}">Déconnexion</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Ajouter un nouveau livre</h2>
+        <form method="POST">
+            <label>Titre :</label><br>
+            <input type="text" name="titre" required><br><br>
+
+            <label>Auteur :</label><br>
+            <input type="text" name="auteur" required><br><br>
+
+            <button type="submit">Publier</button>
+        </form>
+
+        <h2>Mes livres publiés</h2>
+        <ul>
+            {% for livre in livres %}
+                <li>{{ livre.titre }} - {{ livre.auteur }}</li>
+            {% endfor %}
+        </ul>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Bibliothèque en ligne</p>
+    </footer>
+</body>
+</html>

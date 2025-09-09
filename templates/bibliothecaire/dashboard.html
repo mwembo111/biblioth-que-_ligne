@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Tableau de bord - Bibliothécaire</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Espace Bibliothécaire</h1>
+        <nav>
+            <a href="{{ url_for('main.biblio_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('main.publier_livre') }}">Publier un livre</a>
+            <a href="{{ url_for('main.voir_commandes') }}">Commandes</a>
+            <a href="{{ url_for('main.logout') }}">Déconnexion</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Bienvenue, {{ current_user.nom }}</h2>
+        <p>Ici vous pouvez publier de nouveaux livres et gérer les commandes des lecteurs.</p>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Bibliothèque en ligne</p>
+    </footer>
+</body>
+</html>

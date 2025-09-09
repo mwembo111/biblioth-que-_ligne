@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Tableau de bord - Lecteur</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Espace Lecteur</h1>
+        <nav>
+            <a href="{{ url_for('main.lecteur_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('main.liste_livres') }}">Voir les livres</a>
+            <a href="{{ url_for('main.mes_commandes') }}">Mes commandes</a>
+            <a href="{{ url_for('main.logout') }}">Déconnexion</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Bienvenue, {{ current_user.nom }}</h2>
+        <p>Ici vous pouvez consulter la liste des livres disponibles et passer vos commandes.</p>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Bibliothèque en ligne</p>
+    </footer>
+</body>
+</html>

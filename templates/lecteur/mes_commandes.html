@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mes commandes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Mes commandes</h1>
+        <nav>
+            <a href="{{ url_for('main.lecteur_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('main.liste_livres') }}">Voir les livres</a>
+            <a href="{{ url_for('main.logout') }}">Déconnexion</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Historique de mes commandes</h2>
+        <table border="1">
+            <tr>
+                <th>Livre</th>
+                <th>Statut</th>
+                <th>Action</th>
+            </tr>
+            {% for cmd in commandes %}
+            <tr>
+                <td>{{ cmd.livre.titre }}</td>
+                <td>{{ cmd.statut }}</td>
+                <td>
+                    {% if cmd.statut == "en_attente" %}
+                    <form method="POST" action="{{ url_for('main.annuler_commande', id=cmd.id) }}">
+                        <button type="submit">Annuler</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Bibliothèque en ligne</p>
+    </footer>
+</body>
+</html>

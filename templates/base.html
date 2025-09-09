@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Bibliothèque en ligne</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <h1>📚 Bibliothèque en ligne</h1>
+        <nav>
+            <a href="{{ url_for('main.login') }}">Connexion</a>
+            <a href="{{ url_for('main.register') }}">Créer un compte</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Bienvenue sur la bibliothèque en ligne</h2>
+        <p>Connectez-vous pour accéder à votre espace ou créez un compte si vous êtes lecteur.</p>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Bibliothèque en ligne</p>
+    </footer>
+</body>
+</html>

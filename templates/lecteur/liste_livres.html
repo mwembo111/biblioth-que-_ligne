@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des livres</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Livres disponibles</h1>
+        <nav>
+            <a href="{{ url_for('main.lecteur_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('main.mes_commandes') }}">Mes commandes</a>
+            <a href="{{ url_for('main.logout') }}">Déconnexion</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Catalogue des livres</h2>
+        <table border="1">
+            <tr>
+                <th>Titre</th>
+                <th>Auteur</th>
+                <th>Action</th>
+            </tr>
+            {% for livre in livres %}
+            <tr>
+                <td>{{ livre.titre }}</td>
+                <td>{{ livre.auteur }}</td>
+                <td>
+                    {% if livre.disponible %}
+                    <form method="POST" action="{{ url_for('main.commander_livre', id=livre.id) }}">
+                        <button type="submit">Commander</button>
+                    </form>
+                    {% else %}
+                        Indisponible
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Bibliothèque en ligne</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion - Bibliothèque en ligne</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Bibliothèque</h1>
+      <nav>
+        <a href="/">Accueil</a>
+        <a href="/login" class="active">Connexion</a>
+        <a href="/register">Inscription</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="form-container">
+    <h2>Connexion</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <p class="flash flash-{{ category }}">{{ message }}</p>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('main.login') }}">
+      <div class="form-group">
+        <label for="email">Adresse e-mail</label>
+        <input type="email" id="email" name="email" placeholder="exemple@mail.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input type="password" id="password" name="password" placeholder="Votre mot de passe" required>
+      </div>
+
+      <button type="submit" class="btn">Se connecter</button>
+    </form>
+
+    <p style="margin-top: 15px;">
+      Pas encore de compte ? <a href="{{ url_for('main.register') }}">Créer un compte</a>
+    </p>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Bibliothèque en ligne</p>
+  </footer>
+</body>
+</html>
